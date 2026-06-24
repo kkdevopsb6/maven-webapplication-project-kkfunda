@@ -1,101 +1,155 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="java.net.*" %>
+
 <!DOCTYPE html>
+
 <html>
 <head>
 <meta charset="UTF-8">
-<title>KK FUNDA Home Page</title>
-<link href="images/kkfunda.jpg" rel="icon">
-<!-- Bootstrap CDN -->
+<title>Foodie's Paradise Restaurant</title>
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
 <style>
-    body {
-        background: #f9f9f9;
-        font-family: Arial, sans-serif;
-    }
-    header {
-        background: linear-gradient(90deg, #007bff, #00c6ff);
-        color: white;
-        padding: 20px;
-        text-align: center;
-    }
-    h1, h3 {
-        margin: 10px 0;
-    }
-    .info-card {
-        background: white;
-        border-radius: 10px;
-        box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
-        padding: 20px;
-        margin: 20px auto;
-        max-width: 700px;
-    }
-    footer {
-        margin-top: 30px;
-        background: #222;
-        color: white;
-        padding: 15px;
-        text-align: center;
-    }
-    footer a {
-        color: #00c6ff;
-        text-decoration: none;
-    }
+body{
+    background-color:#f8f9fa;
+}
+
+.hero{
+    background:url('images/restaurant.jpg') center center/cover no-repeat;
+    height:500px;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:60px;
+    font-weight:bold;
+}
+
+.card{
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+footer{
+    background:#212529;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
 </style>
+
 </head>
+
 <body>
 
-<header>
-    <h1> Welcome to KK DEVOPS AWS Portal </h1>
-    <h3>Training | Development | Consulting</h3>
-</header>
+<!-- Navigation -->
 
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 <div class="container">
+<a class="navbar-brand" href="#">🍽 Foodie's Paradise</a>
 
-    <!-- Server Info -->
-    <div class="info-card">
-        <h3>🌐 Server Side Information</h3>
-        <hr>
-        <%
-            InetAddress inetAddress = InetAddress.getLocalHost();
-            String ip = inetAddress.getHostAddress();
-            out.println("<p><b>Server Host Name:</b> " + inetAddress.getHostName() + "</p>");
-            out.println("<p><b>Server IP Address:</b> " + ip + "</p>");
-        %>
-    </div>
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbarNav"> <span class="navbar-toggler-icon"></span> </button>
 
-    <!-- Client Info -->
-    <div class="info-card">
-        <h3>💻 Client Side Information</h3>
-        <hr>
-        <p><b>Client IP Address:</b> <%= request.getRemoteAddr() %></p>
-        <p><b>Client Host Name:</b> <%= request.getRemoteHost() %></p>
-    </div>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#">Menu</a></li>
+<li class="nav-item"><a class="nav-link" href="#">Book Table</a></li>
+<li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
 
-    <!-- Contact Info -->
-    <div class="info-card text-center">
-        <img src="images/kkfunda.jpg" alt="KK FUNDA Logo" width="120" class="mb-3 rounded-circle shadow">
-        <h4>KK FUNDA</h4>
-        <p><b>Address:</b> Martha Halli, Bangalore</p>
-        <p><b>Phone:</b> +91-9676831734</p>
-        <p><b>Email:</b> <a href="mailto:kkeducationblr@gmail.com">kkeducationblr@gmail.com</a></p>
-        <a href="mailto:kkeducation@gmail.com" class="btn btn-primary mt-2">📧 Mail to KK FUNDA</a>
-    </div>
+<!-- Hero Section -->
 
-    <!-- Service Links -->
-    <div class="info-card text-center">
-        <h4>⚙️ Our Services</h4>
-        <p><a href="services/employee/getEmployeeDetails" class="btn btn-success">Get Employee Details</a></p>
-    </div>
+<section class="hero">
+<div>
+<h1>Welcome to Foodie's Paradise</h1>
+<p>Delicious Food • Great Ambience • Online Table Booking</p>
+<a href="bookTable.jsp" class="btn btn-warning btn-lg">
+Reserve Your Table
+</a>
+</div>
+</section>
 
+<!-- Menu Section -->
+
+<div class="container mt-5">
+<h2 class="text-center mb-4">Our Special Menu</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="card shadow">
+<img src="images/pizza.jpg" class="card-img-top">
+<div class="card-body text-center">
+<h5>Margherita Pizza</h5>
+<p>₹299</p>
+</div>
+</div>
 </div>
 
-<footer>
-    <p>© 2024 KK FUNDA Training & Development Center</p>
-    <p><small>Powered by <a href="https://google.com/">KK FUNDA</a></small></p>
+<div class="col-md-4">
+<div class="card shadow">
+<img src="images/burger.jpg" class="card-img-top">
+<div class="card-body text-center">
+<h5>Cheese Burger</h5>
+<p>₹199</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow">
+<img src="images/pasta.jpg" class="card-img-top">
+<div class="card-body text-center">
+<h5>White Sauce Pasta</h5>
+<p>₹249</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- Booking Section -->
+
+<div class="container mt-5">
+<div class="card shadow p-4 text-center">
+<h3>Book a Table</h3>
+<p>Reserve your seat online in just one click.</p>
+
+<a href="bookTable.jsp" class="btn btn-success">
+Book Now
+</a>
+</div>
+</div>
+
+<!-- Contact Section -->
+
+<div class="container mt-5">
+<div class="card shadow p-4">
+<h3>Contact Us</h3>
+<p><b>Address:</b> Hitech City, Hyderabad</p>
+<p><b>Phone:</b> +91 9876543210</p>
+<p><b>Email:</b> restaurant@gmail.com</p>
+</div>
+</div>
+
+<footer class="mt-5">
+<p>© 2026 Foodie's Paradise Restaurant</p>
 </footer>
 
-<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
